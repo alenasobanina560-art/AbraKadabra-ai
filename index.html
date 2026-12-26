@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbraKadaba AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#100d19;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+header{
+text-align:center;
+padding:35px 15px 25px;
+background:linear-gradient(135deg,#211332,#100d19);
+border-bottom:1px solid #49335f;
+}
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#e8c77a;
+letter-spacing:1px;
+}
+.subtitle{
+color:#c6b4d8;
+font-size:13px;
+margin-top:10px;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:22px 18px;
+}
+h2{
+color:#e8c77a;
+font-size:22px;
+}
+p{color:#c6bdd1;line-height:1.5}
+.upload{
+border:2px dashed #8765a9;
+border-radius:18px;
+padding:35px 15px;
+text-align:center;
+background:#1b1526;
+cursor:pointer;
+}
+.upload span{font-size:38px}
+.upload input{display:none}
+#preview{
+width:100%;
+max-height:350px;
+object-fit:contain;
+margin-top:15px;
+border-radius:12px;
+display:none;
+}
+.styles{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:15px;
+}
+.style{
+padding:19px 10px;
+border:1px solid #49335f;
+border-radius:14px;
+background:#21182d;
+text-align:center;
+cursor:pointer;
+color:white;
+}
+.style.active{
+border:2px solid #e8c77a;
+background:#382448;
+}
+textarea{
+width:100%;
+min-height:100px;
+background:#21182d;
+border:1px solid #654b7b;
+border-radius:13px;
+padding:14px;
+color:white;
+font-size:15px;
+margin-top:10px;
+}
+button{
+width:100%;
+padding:17px;
+border:0;
+border-radius:14px;
+background:linear-gradient(90deg,#bd8d43,#f0d18a);
+color:#211426;
+font-weight:bold;
+font-size:17px;
+margin-top:22px;
+cursor:pointer;
+}
+#message{
+text-align:center;
+color:#e8c77a;
+margin-top:18px;
+line-height:1.5;
+}
+footer{
+text-align:center;
+padding:30px;
+color:#897b99;
+font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✧ AbraKadaba AI ✧</div>
+<div class="subtitle">ТВОЯ ФАНТАЗИЯ — НАШЕ ВДОХНОВЕНИЕ</div>
+</header>
+
+<main>
+
+<h2>Создай свой образ ✨</h2>
+<p>Преврати свою фотографию в настоящее произведение искусства.</p>
+
+<h3>1. Загрузи фотографию</h3>
+
+<label class="upload">
+<span>📸</span>
+<p>Нажми здесь, чтобы загрузить фото</p>
+<input type="file" id="photo" accept="image/*">
+<img id="preview">
+</label>
+
+<h3>2. Выбери стиль</h3>
+
+<div class="styles">
+<div class="style active" onclick="choose(this)">👑 Роскошь</div>
+<div class="style" onclick="choose(this)">🖤 Dark Queen</div>
+<div class="style" onclick="choose(this)">✨ Fashion</div>
+<div class="style" onclick="choose(this)">🌙 Fantasy</div>
+<div class="style" onclick="choose(this)">❄️ Winter</div>
+<div class="style" onclick="choose(this)">💫 Magic</div>
+</div>
+
+<h3>3. Опиши свою идею</h3>
+
+<textarea id="prompt" placeholder="Например: роскошная фотосессия в чёрном платье, золотые украшения, студийный свет..."></textarea>
+
+<button onclick="generate()">✧ СОЗДАТЬ ОБРАЗ ✧</button>
+
+<div id="message"></div>
+
+</main>
+
+<footer>
+AbraKadaba AI © 2026<br>
+Создано с магией и любовью ✧
+</footer>
+
+<script>
+let selectedStyle="Роскошь";
+
+function choose(el){
+document.querySelectorAll(".style").forEach(x=>x.classList.remove("active"));
+el.classList.add("active");
+selectedStyle=el.innerText;
+}
+
+document.getElementById("photo").addEventListener("change",function(){
+const file=this.files[0];
+if(file){
+const preview=document.getElementById("preview");
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+}
+});
+
+function generate(){
+const photo=document.getElementById("photo").files[0];
+const prompt=document.getElementById("prompt").value;
+
+if(!photo){
+document.getElementById("message").innerText="Сначала загрузи свою фотографию ❤️";
+return;
+}
+
+document.getElementById("message").innerText=
+"✨ Твой образ: "+selectedStyle+
+"\n\nИнтерфейс работает! Подключение ИИ-генерации будет следующим этапом.";
+}
+</script>
+
+</body>
+</html>
